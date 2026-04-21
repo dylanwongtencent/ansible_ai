@@ -1,0 +1,12 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ansible-ai-fabric
+spec:
+  to:
+    kind: Service
+    name: ansible-ai-fabric
+  port:
+    targetPort: http
+  tls:
+    termination: edge

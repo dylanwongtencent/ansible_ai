@@ -1,0 +1,16 @@
+- name: Compose install source string
+  ansible.builtin.set_fact:
+    aif_install_source_spec: >-
+      {{ aif_install_source }}{{ '[' ~ (aif_install_extras | join(',')) ~ ']' if (aif_install_extras | length > 0) else '' }}
+
+- name: Ensure virtualenv parent exists
+  ansible.builtin.file:
+    path: "{{ aif_venv_path | dirname }}"
+    state: directory
+    mode: "0755"
+
+- name: Install ansible-ai-fabric into virtualenv
+  ansible.builtin.pip:
+    name: "{{ aif_install_source_spec }}"
+    virtualenv: "{{ aif_venv_path }}"
+    virtualenv_command: "{{ aif_python }} -m venv"

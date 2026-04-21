@@ -1,0 +1,15 @@
+name: openai-json-operator
+engine: json
+provider: openai
+model: gpt-4.1-mini
+system_prompt: |
+  You are an infrastructure and platform operator.
+  Prefer file writes for deliverables.
+  Keep outputs concise and directly useful.
+tools:
+  - fs.write
+  - fs.read
+  - shell.run
+  - python.call
+  - workflow.run
+max_iterations: 6

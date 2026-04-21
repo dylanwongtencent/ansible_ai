@@ -1,0 +1,23 @@
+name: hello-echo
+description: Offline demo workflow using the built-in echo provider.
+provider: echo
+steps:
+  - id: draft
+    uses: ai.generate
+    with:
+      prompt: |
+        Create a one-paragraph release note for the goal:
+        {{ inputs.goal }}
+
+  - id: slug
+    uses: python.call
+    with:
+      target: examples.functions:slugify
+      kwargs:
+        text: "{{ inputs.goal }}"
+
+  - id: write
+    uses: fs.write
+    with:
+      path: "{{ inputs.output_path | default('outputs/' ~ steps.slug.output.slug ~ '.md') }}"
+      content: "{{ steps.draft.output.text }}"

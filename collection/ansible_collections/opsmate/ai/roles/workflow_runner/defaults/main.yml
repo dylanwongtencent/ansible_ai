@@ -1,0 +1,5 @@
+aif_workflow_path: ""
+aif_workflow_inputs: {}
+aif_workflow_provider: ""
+aif_project_root: "{{ playbook_dir }}/../.."
+aif_state_dir: ""

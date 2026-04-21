@@ -1,0 +1,9 @@
+name: openshift-apply
+description: Apply an OpenShift or Kubernetes manifest.
+provider: echo
+steps:
+  - id: apply
+    uses: k8s.apply
+    with:
+      manifest_path: "{{ inputs.manifest_path | default('deploy/openshift/job-example.yaml') }}"
+      namespace: "{{ inputs.namespace | default('default') }}"

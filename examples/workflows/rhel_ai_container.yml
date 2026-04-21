@@ -1,0 +1,12 @@
+name: rhel-ai-container
+description: Run a containerized workload suitable for RHEL AI style image-based environments.
+provider: echo
+steps:
+  - id: run
+    uses: docker.run
+    with:
+      image: "{{ inputs.image | default('python:3.11-slim') }}"
+      command:
+        - python
+        - -c
+        - "print('replace this with your RHEL AI, PyTorch, TensorFlow, or inference container workload')"

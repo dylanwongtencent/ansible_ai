@@ -1,0 +1,15 @@
+name: vercel-ai-gateway
+description: Use the OpenAI-compatible Vercel AI Gateway provider profile.
+provider: vercel_ai_gateway
+steps:
+  - id: answer
+    uses: ai.generate
+    with:
+      model: "{{ inputs.model | default('gpt-4.1-mini') }}"
+      prompt: "{{ inputs.prompt | default('Explain durable AI workflows for platform engineering teams.') }}"
+
+  - id: write
+    uses: fs.write
+    with:
+      path: "{{ inputs.output_path | default('outputs/vercel_gateway_answer.md') }}"
+      content: "{{ steps.answer.output.text }}"

@@ -1,0 +1,20 @@
+namespace: opsmate
+name: ai
+version: 0.1.0
+readme: README.md
+authors:
+  - OpenAI
+description: Ansible collection for ansible-ai-fabric workflows, agents, and operators
+license:
+  - MIT
+tags:
+  - ai
+  - ansible
+  - automation
+  - agents
+  - workflows
+dependencies: {}
+repository: https://example.invalid/opsmate/ai
+documentation: https://example.invalid/opsmate/ai/docs
+homepage: https://example.invalid/opsmate/ai
+issues: https://example.invalid/opsmate/ai/issues

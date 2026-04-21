@@ -1,0 +1,15 @@
+name: kubernetes-job
+description: Launch a Kubernetes Job.
+provider: echo
+steps:
+  - id: create_job
+    uses: k8s.job
+    with:
+      namespace: "{{ inputs.namespace | default('default') }}"
+      name: "{{ inputs.name | default('aifabric-demo-job') }}"
+      image: "{{ inputs.image | default('python:3.11-slim') }}"
+      command:
+        - python
+        - -c
+        - "print('hello from kubernetes job')"
+      wait: false

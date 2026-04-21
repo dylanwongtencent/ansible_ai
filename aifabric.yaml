@@ -1,0 +1,22 @@
+default_provider: echo
+state_dir: .aifabric/state
+traces_dir: .aifabric/traces
+
+providers:
+  openai:
+    api_key_env: OPENAI_API_KEY
+    model: gpt-4.1-mini
+
+  vercel_ai_gateway:
+    api_key_env: AI_GATEWAY_API_KEY
+    base_url: https://ai-gateway.vercel.sh/v1
+    model: gpt-4.1-mini
+
+  ollama:
+    host: http://localhost:11434
+    model: llama3.2
+
+  huggingface:
+    model: distilgpt2
+
+  langchain: {}

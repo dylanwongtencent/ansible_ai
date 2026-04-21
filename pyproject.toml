@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ansible-ai-fabric"
+version = "0.1.0"
+description = "Ansible-based AI agents, durable workflows, and operator framework"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI" }
+]
+dependencies = [
+  "PyYAML>=6.0",
+  "pydantic>=2.7",
+  "jinja2>=3.1",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+openai = [
+  "openai>=2.0.0",
+]
+ollama = [
+  "ollama>=0.4.0",
+]
+langchain = [
+  "langchain>=0.3.0",
+  "langchain-openai>=0.3.0",
+  "langchain-community>=0.3.0",
+]
+observability = [
+  "langfuse>=4.0.0",
+  "langsmith>=0.3.0",
+]
+docker = [
+  "docker>=7.0.0",
+]
+kubernetes = [
+  "kubernetes>=29.0.0",
+]
+notebooks = [
+  "nbclient>=0.10.0",
+  "nbformat>=5.10.0",
+]
+composio = [
+  "composio>=0.8.0",
+]
+transformers = [
+  "transformers>=4.40.0",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+all = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "openai>=2.0.0",
+  "ollama>=0.4.0",
+  "langchain>=0.3.0",
+  "langchain-openai>=0.3.0",
+  "langchain-community>=0.3.0",
+  "langfuse>=4.0.0",
+  "langsmith>=0.3.0",
+  "docker>=7.0.0",
+  "kubernetes>=29.0.0",
+  "nbclient>=0.10.0",
+  "nbformat>=5.10.0",
+  "composio>=0.8.0",
+  "transformers>=4.40.0",
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+ansible-ai-fabric = "ansible_ai_fabric.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

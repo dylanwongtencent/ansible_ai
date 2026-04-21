@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ansible-ai-fabric
+  labels:
+    app: ansible-ai-fabric
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ansible-ai-fabric
+  template:
+    metadata:
+      labels:
+        app: ansible-ai-fabric
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/example/ansible-ai-fabric:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: AIF_PROJECT_ROOT
+              value: /app
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ansible-ai-fabric-secrets
+                  key: openai_api_key
+                  optional: true

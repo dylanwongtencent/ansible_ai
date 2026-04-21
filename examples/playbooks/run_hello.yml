@@ -1,0 +1,16 @@
+- name: Run hello workflow locally
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  collections:
+    - opsmate.ai
+  vars:
+    project_root: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Run workflow
+      opsmate.ai.ai_workflow:
+        workflow_path: "{{ project_root }}/examples/workflows/hello_echo.yml"
+        project_root: "{{ project_root }}"
+        inputs:
+          goal: "ship an ansible-native AI operator"
+          output_path: "{{ project_root }}/outputs/hello_from_ansible.md"

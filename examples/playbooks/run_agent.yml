@@ -1,0 +1,16 @@
+- name: Run JSON operator agent locally
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  collections:
+    - opsmate.ai
+  vars:
+    project_root: "{{ playbook_dir }}/../.."
+  tasks:
+    - name: Run agent
+      opsmate.ai.ai_agent:
+        agent_path: "{{ project_root }}/examples/agents/openai_json_operator.yml"
+        project_root: "{{ project_root }}"
+        goal: "Create a short release note markdown file"
+        context:
+          output_path: "{{ project_root }}/outputs/agent_release_note.md"

@@ -1,0 +1,11 @@
+name: notebook-run
+description: Execute a notebook and save the executed copy.
+provider: echo
+steps:
+  - id: notebook
+    uses: notebook.run
+    with:
+      notebook_path: "{{ inputs.notebook_path | default('examples/notebooks/demo.ipynb') }}"
+      output_path: "{{ inputs.output_path | default('outputs/demo.executed.ipynb') }}"
+      parameters:
+        prompt: "{{ inputs.prompt | default('Hello from ansible-ai-fabric') }}"

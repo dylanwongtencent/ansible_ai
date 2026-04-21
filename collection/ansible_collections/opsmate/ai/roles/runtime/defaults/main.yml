@@ -1,0 +1,5 @@
+aif_python: python3
+aif_venv_path: /opt/ansible-ai-fabric
+aif_project_root: "{{ playbook_dir }}/../.."
+aif_install_source: "{{ aif_project_root }}"
+aif_install_extras: []

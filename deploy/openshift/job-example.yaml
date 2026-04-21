@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: aifabric-model-job
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: model-job
+          image: python:3.11-slim
+          command: ["python", "-c", "print('run your RHEL AI / OpenShift AI job here')"]

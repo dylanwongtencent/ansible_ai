@@ -1,0 +1,14 @@
+- name: Run an ansible-ai-fabric workflow
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  collections:
+    - opsmate.ai
+  tasks:
+    - name: Execute hello workflow
+      opsmate.ai.ai_workflow:
+        workflow_path: "{{ playbook_dir }}/../../../examples/workflows/hello_echo.yml"
+        project_root: "{{ playbook_dir }}/../../../"
+        inputs:
+          goal: "Run from the embedded collection playbook"
+          output_path: "outputs/collection_playbook.md"

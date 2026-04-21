@@ -1,0 +1,14 @@
+name: langchain-bridge
+description: Call a LangChain runnable from the provider bridge.
+provider: langchain
+steps:
+  - id: answer
+    uses: ai.generate
+    with:
+      prompt: "Explain this topic in one short paragraph: {{ inputs.topic | default('agentic workflows in Ansible') }}"
+
+  - id: write
+    uses: fs.write
+    with:
+      path: "{{ inputs.output_path | default('outputs/langchain_answer.md') }}"
+      content: "{{ steps.answer.output.text }}"

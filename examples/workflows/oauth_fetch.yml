@@ -1,0 +1,19 @@
+name: oauth-fetch
+description: Fetch an OAuth token and then call a protected API.
+provider: echo
+steps:
+  - id: token
+    uses: oauth.token
+    with:
+      token_url: "{{ inputs.token_url }}"
+      client_id: "{{ inputs.client_id }}"
+      client_secret: "{{ inputs.client_secret }}"
+      scope: "{{ inputs.scope | default('') }}"
+
+  - id: api_call
+    uses: http.request
+    with:
+      method: GET
+      url: "{{ inputs.api_url }}"
+      headers:
+        Authorization: "Bearer {{ steps.token.output.access_token }}"

@@ -1,0 +1,13 @@
+name: docker-inference-job
+description: Run a containerized AI or Python workload in Docker.
+provider: echo
+steps:
+  - id: run_container
+    uses: docker.run
+    with:
+      image: "{{ inputs.image | default('python:3.11-slim') }}"
+      command:
+        - python
+        - -c
+        - "print('container job complete')"
+      timeout: 300

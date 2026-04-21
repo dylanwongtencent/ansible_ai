@@ -1,0 +1,12 @@
+- name: Run configured workflow
+  opsmate.ai.ai_workflow:
+    workflow_path: "{{ aif_workflow_path }}"
+    inputs: "{{ aif_workflow_inputs }}"
+    provider: "{{ aif_workflow_provider | default(omit) if aif_workflow_provider else omit }}"
+    project_root: "{{ aif_project_root }}"
+    state_dir: "{{ aif_state_dir | default(omit) if aif_state_dir else omit }}"
+  register: aif_workflow_result
+
+- name: Show workflow result
+  ansible.builtin.debug:
+    var: aif_workflow_result

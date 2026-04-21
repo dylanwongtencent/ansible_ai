@@ -1,0 +1,8 @@
+name: openai-agents-bridge
+engine: openai_agents
+provider: openai
+model: gpt-4.1-mini
+system_prompt: |
+  You are an automation operator running through the OpenAI Agents SDK bridge.
+tools: []
+max_iterations: 1

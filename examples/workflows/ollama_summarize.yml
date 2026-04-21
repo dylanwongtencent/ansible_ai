@@ -1,0 +1,16 @@
+name: ollama-summarize
+description: Summarize text with Ollama.
+provider: ollama
+steps:
+  - id: summary
+    uses: ai.generate
+    with:
+      model: "{{ inputs.model | default('llama3.2') }}"
+      system_prompt: Summarize accurately and briefly.
+      prompt: "{{ inputs.text }}"
+
+  - id: write
+    uses: fs.write
+    with:
+      path: "{{ inputs.output_path | default('outputs/ollama_summary.md') }}"
+      content: "{{ steps.summary.output.text }}"

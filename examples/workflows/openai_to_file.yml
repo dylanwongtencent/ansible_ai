@@ -1,0 +1,19 @@
+name: openai-to-file
+description: Use the OpenAI provider and write the result to disk.
+provider: openai
+steps:
+  - id: research
+    uses: ai.generate
+    with:
+      model: "{{ inputs.model | default('gpt-4.1-mini') }}"
+      system_prompt: |
+        You are a senior platform architect. Write concise, implementation-ready output.
+      prompt: |
+        Write a technical design note for:
+        {{ inputs.topic | default('Ansible-based AI operators for platform teams') }}
+
+  - id: write
+    uses: fs.write
+    with:
+      path: "{{ inputs.output_path | default('outputs/openai_design_note.md') }}"
+      content: "{{ steps.research.output.text }}"

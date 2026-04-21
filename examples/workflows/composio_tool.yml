@@ -1,0 +1,11 @@
+name: composio-tool
+description: Execute a Composio tool.
+provider: echo
+steps:
+  - id: run_tool
+    uses: composio.execute
+    with:
+      action: execute
+      user_id: "{{ inputs.user_id }}"
+      tool: "{{ inputs.tool }}"
+      arguments: "{{ inputs.arguments | default({}) }}"
